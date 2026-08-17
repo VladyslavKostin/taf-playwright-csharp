@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Taf.Playwright.CSharp.Core/Taf.Playwright.CSharp.Core.csproj" />
+    <Project Path="src/Taf.Playwright.CSharp.Sample.ApiClients/Taf.Playwright.CSharp.Sample.ApiClients.csproj" />
+    <Project Path="src/Taf.Playwright.CSharp.Sample.PageObjects/Taf.Playwright.CSharp.Sample.PageObjects.csproj" />
+    <Project Path="src/Taf.Playwright.CSharp.Sample.TestDataBuilders/Taf.Playwright.CSharp.Sample.TestDataBuilders.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Taf.Playwright.CSharp.ApiTests/Taf.Playwright.CSharp.ApiTests.csproj" />
+    <Project Path="tests/Taf.Playwright.CSharp.Core.Tests/Taf.Playwright.CSharp.Core.Tests.csproj" />
+    <Project Path="tests/Taf.Playwright.CSharp.E2ETests/Taf.Playwright.CSharp.E2ETests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Taf.Playwright.CSharp.BrowserInstaller/Taf.Playwright.CSharp.BrowserInstaller.csproj" />
+  </Folder>
+</Solution>

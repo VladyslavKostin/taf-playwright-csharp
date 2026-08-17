@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- Targets net8.0 (LTS) for broad client-system compatibility. RollForward lets it
+         execute on a newer major runtime when net8.0 itself isn't installed (e.g. dev
+         machines / CI images that only ship the latest LTS), without weakening the
+         net8.0 API surface the code is compiled against. -->
+    <RollForward>LatestMajor</RollForward>
+  </PropertyGroup>
+</Project>

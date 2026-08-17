@@ -1,0 +1,10 @@
+{
+  "cucumber.features": [
+    "tests/Taf.Playwright.CSharp.E2ETests/Features/**/*.feature",
+    "tests/Taf.Playwright.CSharp.ApiTests/Features/**/*.feature"
+  ],
+  "cucumber.glue": [
+    "tests/Taf.Playwright.CSharp.E2ETests/Steps/**/*.cs",
+    "tests/Taf.Playwright.CSharp.ApiTests/Steps/**/*.cs"
+  ]
+}

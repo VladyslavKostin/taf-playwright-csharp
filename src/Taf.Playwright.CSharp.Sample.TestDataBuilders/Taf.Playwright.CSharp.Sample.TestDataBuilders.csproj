@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Taf.Playwright.CSharp.Core\Taf.Playwright.CSharp.Core.csproj" />
+    <ProjectReference Include="..\Taf.Playwright.CSharp.Sample.ApiClients\Taf.Playwright.CSharp.Sample.ApiClients.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Bogus" Version="35.6.5" />
+  </ItemGroup>
+</Project>

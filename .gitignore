@@ -1,0 +1,31 @@
+## .NET
+bin/
+obj/
+*.user
+
+## Test / reporting artifacts
+allure-results/
+allure-report/
+TestResults/
+playwright-report/
+trace/
+
+## Reqnroll auto-generated code-behind (regenerated from .feature files on build)
+*.feature.cs
+
+## IDE
+.vs/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+*.swp
+.DS_Store
+
+## User secrets / local overrides
+appsettings.*.local.json
+.env
+
+## Personal Claude Code skill setup (not part of the template)
+.agents/
+.claude/skills/
+skills-lock.json
