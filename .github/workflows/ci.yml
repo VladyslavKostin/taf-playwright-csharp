@@ -8,7 +8,13 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   build-and-test:
@@ -58,28 +64,31 @@ jobs:
             allure-results
           retention-days: 14
 
-      - name: Fetch existing Allure history
+      - name: Install Allure CLI
         if: always()
-        continue-on-error: true
-        uses: actions/checkout@v7
-        with:
-          ref: gh-pages
-          path: gh-pages
+        run: npm install -g allure-commandline --unsafe-perm=true
 
-      - name: Generate Allure report (merged with history)
+      - name: Generate Allure report
         if: always()
-        uses: simple-elf/allure-report-action@v1.15
-        with:
-          allure_results: allure-results
-          allure_history: allure-history
-          allure_report: allure-report
-          gh_pages: gh-pages
-          keep_reports: 20
+        run: allure generate allure-results -o allure-report --clean
 
-      - name: Publish Allure report to GitHub Pages
+      - name: Upload Allure report to Pages artifact
         if: always() && github.ref == 'refs/heads/main'
-        uses: peaceiris/actions-gh-pages@v4
+        uses: actions/upload-pages-artifact@v5
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: gh-pages
-          publish_dir: allure-history
+          path: allure-report
+
+  deploy-report:
+    if: always() && github.ref == 'refs/heads/main' && needs.build-and-test.result != 'skipped'
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
