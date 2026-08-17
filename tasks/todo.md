@@ -437,7 +437,7 @@ Full detail per task. See `tasks/plan.md` for phase overview, checkpoints, and r
 
 **Verification:**
 - [x] Every step's underlying command verified locally first (Release build, the exact `dotnet test` invocation with its logger args, the `find`-based results-collection command, and `allure generate` against the collected output) before being committed to the workflow — not just written and hoped to work
-- [ ] A real push shows a green Actions run with a working Pages link (pending first push to the new repo)
+- [x] A real push shows a green Actions run with a working Pages link — confirmed at https://vladyslavkostin.github.io/taf-playwright-csharp/ (HTTP 200) after fixing the Allure/Pages publishing approach (see note above)
 
 **Dependencies:** Task 15
 

@@ -72,7 +72,7 @@ Build the framework bottom-up: solution scaffolding → core framework primitive
 - [ ] Task 17: Azure Pipelines YAML — equivalent build/test, publish Allure as a pipeline artifact (cannot be live-executed without a real ADO org — see Risks)
 
 ### Checkpoint: CI/CD
-- [ ] GitHub Actions run is green on a real push, Allure report reachable via public link (pending first push to the new repo)
+- [x] GitHub Actions run is green on a real push, Allure report reachable via public link — https://github.com/VladyslavKostin/taf-playwright-csharp/actions, report at https://vladyslavkostin.github.io/taf-playwright-csharp/ (confirmed HTTP 200)
 - [ ] `azure-pipelines.yml` passes YAML validation (no live run possible — accepted limitation)
 
 ### Phase 5: Claude Code Agents

@@ -177,7 +177,7 @@ Every `UiElement` accepts an ordered list of **locator candidates** instead of o
 
 - [ ] Solution builds and `dotnet test` passes locally and in both CI pipelines against the chosen public demo site.
 - [ ] At least one E2E flow and one API flow demonstrate the full story: Bogus-built data → entity created via shared API client → registered for cleanup → used in a UI scenario → torn down LIFO in hooks.
-- [ ] Allure report auto-publishes and is reachable via a public link from the GitHub Actions run.
+- [x] Allure report auto-publishes and is reachable via a public link from the GitHub Actions run — https://vladyslavkostin.github.io/taf-playwright-csharp/ (confirmed live, HTTP 200). Currently reflects only the E2E scenario + `Core.Tests`; `ApiTests` will add its own scenario once Phase 3 lands.
 - [ ] `docs/architecture.md` names every design pattern used (Factory, Facade, Builder, Component Object, DI-scoped-per-scenario, LIFO registry) and why.
 - [ ] All 7 Claude Code subagents exist, are documented with an example usage transcript, and `test-orchestrator` can route a request to the correct specialist(s) — including the `researcher-agent` → `test-plan-creator` → `test-orchestrator` handoff chain for coverage-gap requests.
 - [ ] A second, empty "client" project can reference `Taf.Playwright.CSharp.Core` and get a working PageObject + API client + first passing test without modifying anything under `src/Taf.Playwright.CSharp.Core`.
