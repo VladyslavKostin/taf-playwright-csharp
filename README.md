@@ -216,3 +216,7 @@ allure open allure-report
 **Adapting this for your own app:** replace `Sample.PageObjects`, `Sample.ApiClients`, and `Sample.TestDataBuilders` with your own; point `appsettings.json`'s `WebBaseUrl`/`ApiBaseUrl` at your app; `Taf.Playwright.CSharp.Core` doesn't need to change.
 
 **CI:** `.github/workflows/ci.yml` builds, installs Playwright's Chromium, runs the full solution's tests, and publishes the latest Allure report to GitHub Pages via GitHub's native Pages deployment on every push to `main` (raw `allure-results`/`.trx` are also uploaded as a downloadable Actions artifact on every run, pass or fail — each run's report replaces the previous one; there's no cross-run trend history). See the badges at the top of this file.
+
+## License
+
+[MIT](LICENSE)
